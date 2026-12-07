@@ -58,7 +58,7 @@ class Reader(reporting.Role):
         one = lambda name: query.get(name, [""])[0]  # noqa: E731
         asked = {"subjects": [meridian.SubjectRef(entity_id=s) for s in query.get("subject", [])]}
         if one("dataset"):
-            asked["sources"] = SourceChoice(named=query["dataset"])
+            asked["sources"] = SourceChoice(named_datasets=query["dataset"])
         if one("date"):
             asked["business_date"] = one("date")
         answer = await self.list_rates(**asked)
